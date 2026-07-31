@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Wordle Game - Poki Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- خلفية الحروف والمربعات المتحركة الاحترافية -->
+    <div class="bg-animation-container">
+        <div class="bg-box"></div><div class="bg-box"></div><div class="bg-box"></div><div class="bg-box"></div>
+        <div class="bg-box"></div><div class="bg-box"></div><div class="bg-box"></div><div class="bg-box"></div>
+    </div>
+
+    <!-- حاويات الاحتفال والزينة والشاشات التفاعلية -->
+    <div id="confetti-container"></div>
+    <div id="message-overlay"></div>
+
+    <!-- زر كتم وتشغيل الموسيقى (أعلى اليمين) -->
+    <button id="music-toggle-btn" class="music-btn" onclick="toggleMusic()" title="Toggle Music">
+    <svg id="music-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+</button>
+    <audio id="bg-music" src="music.mp3" loop></audio>
+
+    <!-- شاشة اللوبي الرئيسي (Lobby Screen) -->
+    <div id="lobby-screen" class="screen active">
+        <div class="logo-container">
+            <div class="mini-logo-grid">
+                <div class="mini-tile"></div><div class="mini-tile"></div><div class="mini-tile"></div>
+                <div class="mini-tile"></div><div class="mini-tile y"></div><div class="mini-tile g"></div>
+                <div class="mini-tile g"></div><div class="mini-tile g"></div><div class="mini-tile g"></div>
+            </div>
+            <!-- الحروف متحركة باحترافية وبنفس الفونت واللون الأبيض -->
+            <h1 class="logo-text">
+                <span style="animation-delay: 0.1s">W</span>
+                <span style="animation-delay: 0.2s">O</span>
+                <span style="animation-delay: 0.3s">R</span>
+                <span style="animation-delay: 0.4s">D</span>
+                <span style="animation-delay: 0.5s">L</span>
+                <span style="animation-delay: 0.6s">E</span>
+            </h1>
+        </div>
+        <div class="menu-buttons">
+            <button class="btn btn-play" onclick="startGame()">PLAY</button>
+            <button class="btn btn-info" onclick="switchScreen('info-screen')">HOW TO PLAY</button>
+        </div>
+        <div class="developer-credit">developed by -Youssef Hisham</div>
+    </div>
+
+    <!-- شاشة المعلومات (Info Screen) -->
+    <div id="info-screen" class="screen">
+        <div class="info-card">
+            <h2>Game Rules</h2>
+            <p>Guess the hidden word in 5 tries.</p>
+            <ul class="rules-list">
+                <li>Each guess must be a valid 5-letter word.</li>
+                <li>The color of the tiles will change to show how close your guess was:</li>
+                <li>🟩 <span style="color:var(--color-correct); font-weight: bold;">Green:</span> Correct letter and spot.</li>
+                <li>🟨 <span style="color:var(--color-present); font-weight: bold;">Yellow:</span> Correct letter, wrong spot.</li>
+                <li>🟥 <span style="color: #ff4d4d; font-weight: bold;">Red:</span> Letter is not in the word.</li>
+            </ul>
+            <button class="btn btn-info" style="width:100%; margin-top: 15px;" onclick="switchScreen('lobby-screen')">BACK</button>
+        </div>
+    </div>
+
+    <!-- شاشة اللعب الرئيسي (Game Screen) -->
+    <div id="game-screen" class="screen">
+        <div class="game-header-bar">
+            <button class="icon-btn" onclick="switchScreen('lobby-screen')" title="Home">🏠</button>
+            <span class="game-title-mini">WORDLE</span>
+            <div style="width: 35px;"></div>
+        </div>
+
+        <div id="grid"></div>
+        
+        <div class="keyboard">
+            <div class="keyboard-row" id="row-1"></div>
+            <div class="keyboard-row" id="row-2"></div>
+            <div class="keyboard-row" id="row-3"></div>
+        </div>
+        
+        <!-- لوحة نهايات الجيم (الفوز والخسارة) والأزرار الاحترافية -->
+        <div id="game-over-panel" class="game-over-panel" style="display:none;">
+            <h2 id="end-game-title">CORRECT!</h2>
+            <p id="end-game-desc">You guessed the word successfully.</p>
+            <div class="end-game-buttons">
+                <button class="btn btn-play" onclick="resetGame()">PLAY AGAIN</button>
+                <button class="btn btn-info" onclick="switchScreen('lobby-screen')">HOME</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
